@@ -39,6 +39,7 @@ Every box needs the Jellyfin for Kodi add-on, signed in to the same Jellyfin ser
 | **Leader and follower**: two boxes, the leader drives. | **Sync Group**: up to eleven named boxes. |
 | **Pause and resume from any box** in a Sync Group. | **Late join**: a box switched on mid film joins at the right point. |
 | **Departure notices** say which device left. | **No extra dependencies**: only Kodi's own Python. |
+| **Ask before joining**: an optional Join / Not now popup that shows the title and the progress so far. | **Your film stays yours**: a box that says Not now carries on undisturbed. |
 
 ## Sync Group
 
@@ -48,7 +49,7 @@ For three or more boxes, or to control playback from any of them. On **every** b
 - switch on HTTP remote control as for the follower, with the same username and password everywhere;
 - on the **Sync Group** tab, list every other box by name and address, in up to ten slots.
 
-Whichever box starts a film hosts it and opens it everywhere; a box with **Ask before joining** on is asked first. Stopping or exiting on any box pauses the others. The [setup guide](SETUP.md#sync-group-many-boxes-start-and-control-from-any-of-them) walks through it.
+Whichever box starts a film hosts it and opens it everywhere. A box with **Ask before joining** on is asked first: it shows a Join / Not now popup with the title and the progress so far, and Not now leaves it on whatever it was playing. Stopping or exiting on any box pauses the others watching that film. The [setup guide](SETUP.md#sync-group-many-boxes-start-and-control-from-any-of-them) walks through it.
 
 <p align="center">
   <img src="docs/screenshots/notification.png" width="640" alt="A Dual Play notice in the corner of the Kodi settings screen reading Bedroom left the sync group">
@@ -59,11 +60,11 @@ Whichever box starts a film hosts it and opens it everywhere; a box with **Ask b
 | Setting | What it does |
 | --- | --- |
 | **Show notifications** | Popups when mirroring starts, a device cannot be reached or a device joins. Departure notices always show. |
-| **Start timeout (seconds)** | How long the leader waits. Raise it for a slow box or remote library. |
+| **Start timeout (seconds)** | How long the leader, or the box starting a film in a Sync Group, waits for the others. Raise it for a slow box or remote library. |
 | **Follower head start (ms)** | How far ahead the follower is released. Raise it if the follower lags, lower it if it leads. |
 | **Periodically re-align** | Off by default. Turn on if slow drift bothers you. |
-| **Ask before joining** | Sync Group only, off by default. A Join / Not now popup with the progress so far before this box plays what the group is playing. **With no answer** sets what an unanswered popup does: join, do not join, or join only near the start. |
-| **When this box stops** | Leader and follower only: stop, pause or leave the follower playing. A Sync Group always pauses the others. |
+| **Ask before joining** | Sync Group only, off by default. A Join / Not now popup with the progress so far before this box plays what the group is playing. The popup closes after 30 seconds unless **Popup closes after** says otherwise. **With no answer** sets what an unanswered popup does: join, do not join, or (the default) join only while under 10% has played. For the popup to show when another box starts a film, that box needs version 2.2.0 or later. |
+| **When this box stops** | Leader and follower only: stop, pause or leave the follower playing. A Sync Group always pauses the others watching that film. |
 
 To swap roles, change **This box is the** on each box. Settings reload when the dialog closes, with no restart.
 
