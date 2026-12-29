@@ -38,6 +38,14 @@ device slots.
 - Stopping or exiting anywhere pauses everyone else and tells them which
   device left.
 - A box switched on mid film joins by itself at the right position.
+- With **Ask before joining** on, a box is asked first, with the progress so
+  far on the popup. The starting box sends an invitation and reads each
+  box's answer back from a Home window property; a box that says Not now is
+  left out.
+- Each box publishes the item it is sharing in another Home window property.
+  Before a pause, play or seek goes to a box, the sender reads that property
+  and skips a box that is sharing something else or nothing, so a box that
+  said Not now keeps its own film undisturbed.
 
 ### Echo suppression
 

@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.2.0
+
+- Sync Group: new "Ask before joining" option, off by default. With it on, a
+  box shows a Join / Not now popup with the progress so far before it plays
+  what the group is playing, both when another box starts something and when
+  the box finds the group already playing.
+- "With no answer" decides what an unanswered popup does: join, do not join,
+  or join only while less than a set percentage (10 by default) has played.
+- A box that says Not now keeps whatever it was doing. It is not asked about
+  that item again unless a box starts it afresh.
+- Each Sync Group box now publishes which item it is sharing, and pause,
+  play, seek and departure notices only go to the boxes sharing the sender's
+  item, so a box watching something else is left alone. Boxes on an older
+  version are commanded as before.
+- The box starting a film waits for answers for up to its start timeout, then
+  plays with whoever said Join; a later Join brings that box in at the right
+  position. Picking a different film while it waits asks the group about the
+  new one instead.
+- A box that starts a film with no other box reachable now keeps the session
+  open, so a box that joins later is paused and resumed along with it.
+
 ## 2.1.4
 
 - A powered-off box no longer delays the others: commands go to every box at

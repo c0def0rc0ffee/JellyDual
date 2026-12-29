@@ -199,6 +199,50 @@ msgctxt "#30053"
 msgid "What the other boxes call this one when it pauses the group or leaves it. Leave blank to use this box's Kodi device name."
 msgstr ""
 
+msgctxt "#30080"
+msgid "Ask before joining"
+msgstr ""
+
+msgctxt "#30081"
+msgid "Show a Join / Not now popup, with the progress so far, before this box plays what the group is playing: when another box starts something, and when this box finds the group already playing. Not now leaves this box alone. For the popup to appear when another box starts something, that box needs version 2.2.0 or later of the add-on too."
+msgstr ""
+
+msgctxt "#30082"
+msgid "Popup closes after (seconds)"
+msgstr ""
+
+msgctxt "#30083"
+msgid "How long the popup waits for an answer. A box that starts something waits for answers no longer than its own start timeout; a Join given after that still brings this box in a few seconds later."
+msgstr ""
+
+msgctxt "#30084"
+msgid "With no answer"
+msgstr ""
+
+msgctxt "#30085"
+msgid "What this box does when the popup closes unanswered: join, do not join, or join only while the group is still near the start."
+msgstr ""
+
+msgctxt "#30086"
+msgid "Join"
+msgstr ""
+
+msgctxt "#30087"
+msgid "Do not join"
+msgstr ""
+
+msgctxt "#30088"
+msgid "Join only near the start"
+msgstr ""
+
+msgctxt "#30089"
+msgid "Near the start means under (%)"
+msgstr ""
+
+msgctxt "#30090"
+msgid "With \"Join only near the start\": an unanswered popup joins while less than this much has played, and does not join once this much or more has."
+msgstr ""
+
 msgctxt "#30070"
 msgid "Name"
 msgstr ""

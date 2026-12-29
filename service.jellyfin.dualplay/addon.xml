@@ -9,7 +9,7 @@
 -->
 <addon id="service.jellyfin.dualplay"
        name="Jellyfin Dual Play"
-       version="2.1.4"
+       version="2.2.0"
        provider-name="c0def0rc0ffee">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -25,7 +25,8 @@ Install on every box. Leader/Follower: set one to Leader and point it at the oth
     <assets>
       <icon>icon.png</icon>
     </assets>
-    <news>2.1.4: A powered off box no longer delays the others; player events are handled off Kodi's callback thread; restarting a film just after joining hosts it properly; a real pause or stop right after a mirrored one is no longer swallowed; exiting Kodi sends the departure; Test connection shows progress.
+    <news>2.2.0: Sync Group: optional "Ask before joining" popup with the progress so far, shown when another box starts something or when this box finds the group already playing; a setting decides what an unanswered popup does; a box that says Not now keeps its own film and the group's pause, play and seek pass it by.
+2.1.4: A powered off box no longer delays the others; player events are handled off Kodi's callback thread; restarting a film just after joining hosts it properly; a real pause or stop right after a mirrored one is no longer swallowed; exiting Kodi sends the departure; Test connection shows progress.
 2.1.3: Starting something on any box always takes over the group; a box coming online while the group is paused joins paused at the same point; a repeat start event no longer restarts the session.
 2.1.0: Sync Group: 10 named device slots, pause/resume from any device echoes to all, stopping pauses everyone else and says which device left, and a device coming online mid-film joins where the others are.
 2.0.0: Peer mode: any number of boxes, whichever one starts a film drives the rest, and pause/resume/seek from ANY box mirrors to all. Leader/Follower mode unchanged.

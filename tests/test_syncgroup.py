@@ -155,7 +155,7 @@ WINDOW_PROPS = {}
 class Window(object):
     """
     <summary>
-    Stand-in for xbmcgui.Window reading properties from WINDOW_PROPS.
+    Stand-in for xbmcgui.Window reading and writing properties in WINDOW_PROPS.
     </summary>
     """
     def __init__(self, *a):
@@ -176,6 +176,25 @@ class Window(object):
         <returns>A string.</returns>
         """
         return WINDOW_PROPS.get(k, '')
+
+    def setProperty(self, k, v):
+        """
+        <summary>
+        Store the property.
+        </summary>
+        <param name="k">Property name.</param>
+        <param name="v">Its value.</param>
+        """
+        WINDOW_PROPS[k] = v
+
+    def clearProperty(self, k):
+        """
+        <summary>
+        Remove the property.
+        </summary>
+        <param name="k">Property name.</param>
+        """
+        WINDOW_PROPS.pop(k, None)
 
 
 xbmcgui.Window = Window
@@ -269,6 +288,32 @@ class FakeBox(object):
         <exception cref="PeerError">When the box is marked down.</exception>
         """
         self._rec('ping')
+
+    def invite_state(self, timeout=3):
+        """
+        <summary>
+        What the box has published about an invitation; set protocol and invite to script an answer.
+        </summary>
+        <param name="timeout">Ignored.</param>
+        <returns>A tuple of the protocol version and the invite property; both blank by default, which is a box from before invitations.</returns>
+        <exception cref="PeerError">When the box is marked down.</exception>
+        """
+        if self.down:
+            raise PeerError('unreachable')
+        return getattr(self, 'protocol', ''), getattr(self, 'invite', '')
+
+    def session_state(self, timeout=None):
+        """
+        <summary>
+        Which session the box says it is in; set protocol and session to script one.
+        </summary>
+        <param name="timeout">Ignored.</param>
+        <returns>A tuple of the protocol version and the session path; both blank by default, which is a box from before sessions were published.</returns>
+        <exception cref="PeerError">When the box is marked down.</exception>
+        """
+        if self.down:
+            raise PeerError('unreachable')
+        return getattr(self, 'protocol', ''), getattr(self, 'session', '')
 
     def notify_cmd(self, action, data=None):
         """

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.1.4-blue" alt="Version 2.1.4">
+  <img src="https://img.shields.io/badge/version-2.2.0-blue" alt="Version 2.2.0">
   <img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence">
   <img src="https://img.shields.io/badge/python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/Kodi%2019%2B-service%20add--on-17B2E7?logo=kodi&logoColor=white" alt="Kodi 19 or newer, service add-on">
@@ -48,7 +48,7 @@ For three or more boxes, or to control playback from any of them. On **every** b
 - switch on HTTP remote control as for the follower, with the same username and password everywhere;
 - on the **Sync Group** tab, list every other box by name and address, in up to ten slots.
 
-Whichever box starts a film hosts it and opens it everywhere. Stopping or exiting on any box pauses the others. The [setup guide](SETUP.md#sync-group-many-boxes-start-and-control-from-any-of-them) walks through it.
+Whichever box starts a film hosts it and opens it everywhere; a box with **Ask before joining** on is asked first. Stopping or exiting on any box pauses the others. The [setup guide](SETUP.md#sync-group-many-boxes-start-and-control-from-any-of-them) walks through it.
 
 <p align="center">
   <img src="docs/screenshots/notification.png" width="640" alt="A Dual Play notice in the corner of the Kodi settings screen reading Bedroom left the sync group">
@@ -62,6 +62,7 @@ Whichever box starts a film hosts it and opens it everywhere. Stopping or exitin
 | **Start timeout (seconds)** | How long the leader waits. Raise it for a slow box or remote library. |
 | **Follower head start (ms)** | How far ahead the follower is released. Raise it if the follower lags, lower it if it leads. |
 | **Periodically re-align** | Off by default. Turn on if slow drift bothers you. |
+| **Ask before joining** | Sync Group only, off by default. A Join / Not now popup with the progress so far before this box plays what the group is playing. **With no answer** sets what an unanswered popup does: join, do not join, or join only near the start. |
 | **When this box stops** | Leader and follower only: stop, pause or leave the follower playing. A Sync Group always pauses the others. |
 
 To swap roles, change **This box is the** on each box. Settings reload when the dialog closes, with no restart.

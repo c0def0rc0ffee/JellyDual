@@ -1,6 +1,6 @@
 # Jellyfin Dual Play: Setup Guide
 
-Step-by-step setup. Current as of **v2.1.4**.
+Step-by-step setup. Current as of **v2.2.0**.
 
 Two ways to run it:
 
@@ -127,21 +127,59 @@ device by name, with whether it's playing or idle.
 
 | You do this | The group does this |
 | --- | --- |
-| Start a film on any box | That box hosts it: opens it everywhere, syncs everyone, then plays. The others never start a session of their own. |
+| Start a film on any box | That box hosts it: opens it everywhere (a box with *Ask before joining* on is asked first), syncs everyone, then plays. The others never start a session of their own. |
 | Pause on **any** box, host or not | Everyone pauses. |
 | Press play on **any** box | Everyone resumes, re-aligned to the box you pressed play on. |
 | Seek on the host | Everyone follows. |
 | Stop, or exit Kodi, on **any** box | Everyone else **pauses** and shows "*name* left the sync group". |
-| Switch a box on mid-film | It finds the running film by itself within ~10 seconds and starts it at the right position. |
+| Switch a box on mid-film | It finds the running film by itself within ~10 seconds and starts it at the right position, asking first if *Ask before joining* is on. |
 | Film reaches its end | Nothing special, every box finishes on its own. |
 
 Moving rooms: stop (or just pause) where you are, walk, press play where you
 land. Everyone re-aligns to the box you pressed play on.
 
+### Ask before joining
+
+On the *Sync Group* tab of each box, under *This device*. Each box decides
+for itself; the setting does not need to match across the group.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Ask before joining | OFF | Shows a Join / Not now popup, with the title and the progress so far, before this box plays what the group is playing: when another box starts something, and when this box finds the group already playing. |
+| Popup closes after (seconds) | 30 | How long the popup waits for an answer. |
+| With no answer | Join only near the start | What an unanswered popup does: **Join**, **Do not join**, or **Join only near the start**. |
+| Near the start means under (%) | 10 | With *Join only near the start*: an unanswered popup joins while less than this much has played, and does not join once this much or more has. |
+
+- **Not now** leaves this box exactly as it was, still playing whatever it
+  was playing. The group's pause, play and seek only go to the boxes sharing
+  that film, so they pass this one by. It is not asked about that item again
+  unless a box starts it afresh. To join after all, turn the option off, or
+  start the item on this box (which restarts the group from this box's
+  position).
+- The box that starts a film stays paused while the others answer, for up to
+  its own **Start timeout**, then plays with whoever said Join. The popup for
+  a film that is starting closes three seconds before that wait ends, even if
+  *Popup closes after* is longer, so an unanswered popup that joins still
+  starts with everyone else.
+- A Join given after the starting box has stopped waiting brings this box in
+  a few seconds later at the right position, stopping whatever it was
+  playing.
+- If you pick a different film on the starting box while the others are
+  still answering, the first one is dropped and the group is asked about the
+  new one.
+- Only one popup shows at a time. If something new is started while a popup
+  is open, the open one closes and the popup for the new item takes its
+  place.
+- The popup on a film start needs version 2.2.0 or later on the box that
+  starts it. A box on an older version opens the film on everyone without
+  asking; the
+  popup for a group found already playing works either way.
+
 ### Sync Group notes
 
 - Starting a film opens it on **all** members, there's no "just these rooms"
-  selection for a session.
+  selection for a session. The exception is a box with **Ask before joining**
+  on that does not join.
 - The slowest box gates the start; any that fail are skipped with an
   "N of M devices started" notification.
 - An unreachable box is skipped for 30 seconds after a failed command, so a
@@ -152,7 +190,8 @@ land. Everyone re-aligns to the box you pressed play on.
   Press play anywhere and the whole group carries on. A box is not pulled
   back into a paused film it stopped itself.
 - Starting something on any box takes over the group, whatever the others are
-  doing: they stop and open the new item.
+  doing: they stop and open the new item. A box with **Ask before joining**
+  on is asked first, and keeps what it was doing if the answer is Not now.
 - A box already playing something else is never hijacked by the group.
 - Departure notices ("… left the sync group") are shown even if you've turned
   **Show notifications** off.

@@ -143,6 +143,59 @@
             <heading>30052</heading>
           </control>
         </setting>
+        <setting id="join_ask" type="boolean" label="30080" help="30081">
+          <level>0</level>
+          <default>false</default>
+          <dependencies>
+            <dependency type="visible" setting="role" operator="is">2</dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="join_ask_timeout" type="integer" label="30082" help="30083">
+          <level>0</level>
+          <default>30</default>
+          <constraints><minimum>5</minimum><step>5</step><maximum>120</maximum></constraints>
+          <dependencies>
+            <dependency type="visible" setting="role" operator="is">2</dependency>
+            <dependency type="enable" setting="join_ask" operator="is">true</dependency>
+          </dependencies>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="join_default" type="integer" label="30084" help="30085">
+          <level>0</level>
+          <default>2</default>
+          <constraints>
+            <options>
+              <option label="30086">0</option>
+              <option label="30087">1</option>
+              <option label="30088">2</option>
+            </options>
+          </constraints>
+          <dependencies>
+            <dependency type="visible" setting="role" operator="is">2</dependency>
+            <dependency type="enable" setting="join_ask" operator="is">true</dependency>
+          </dependencies>
+          <control type="list" format="string"/>
+        </setting>
+        <setting id="join_default_percent" type="integer" label="30089" help="30090">
+          <level>0</level>
+          <default>10</default>
+          <constraints><minimum>1</minimum><step>1</step><maximum>99</maximum></constraints>
+          <dependencies>
+            <dependency type="visible" setting="role" operator="is">2</dependency>
+            <dependency type="enable">
+              <and>
+                <condition setting="join_ask" operator="is">true</condition>
+                <condition setting="join_default" operator="is">2</condition>
+              </and>
+            </dependency>
+          </dependencies>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
       </group>
       <group id="2" label="30060">
         <setting id="dev1_name" type="string" label="30070" help="30072">
